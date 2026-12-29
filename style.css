@@ -501,17 +501,113 @@ body {
 .stage-visual {
   position: relative;
   width: 100%;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 16 / 10;
   background: #05080f;
   border: 1px solid var(--line);
   overflow: hidden;
   margin-bottom: 24px;
 }
 
-#project-canvas {
+.stage-img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top center;
   display: block;
+}
+
+.stage-img[hidden],
+.stage-arch[hidden] {
+  display: none;
+}
+
+.stage-arch {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: clamp(18px, 3vw, 32px);
+  background: radial-gradient(circle at 30% 25%, rgba(90, 169, 230, 0.12), transparent 55%), #05080f;
+}
+
+.arch-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.arch-arrow {
+  display: none;
+}
+
+.arch-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 15, 24, 0.85);
+}
+
+.arch-node.is-accent {
+  border-color: rgba(232, 196, 104, 0.65);
+}
+
+.arch-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-dim);
+}
+
+.arch-node strong {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.arch-node span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--pulsar);
+}
+
+.arch-node.is-accent span:last-child {
+  color: var(--gold);
+}
+
+.arch-arrow {
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.arch-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: #bcc6d6;
+}
+
+@media (max-width: 640px) {
+  .stage-visual {
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
+
+  .arch-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-arrow {
+    transform: rotate(90deg);
+  }
 }
 
 .stage-caption {

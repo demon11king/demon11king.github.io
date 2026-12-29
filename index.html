@@ -109,20 +109,53 @@
               <span class="row-title">Frostspire Network</span>
               <span class="row-kind">Minecraft portal</span>
             </button>
-            <button class="project-row" role="tab" aria-selected="false" aria-controls="project-panel" data-project="dinchariya" type="button">
-              <span class="row-title">Dinchariya</span>
-              <span class="row-kind">Habit &amp; routine app</span>
+            <button class="project-row" role="tab" aria-selected="false" aria-controls="project-panel" data-project="quiz" type="button">
+              <span class="row-title">The Abhay Quiz</span>
+              <span class="row-kind">Interactive trivia app</span>
             </button>
             <button class="project-row" role="tab" aria-selected="false" aria-controls="project-panel" data-project="yamazakibot" type="button">
               <span class="row-title">Yamazakibot</span>
-              <span class="row-kind">Discord automation</span>
+              <span class="row-kind">Discord bot &amp; API</span>
             </button>
           </div>
 
           <article class="project-stage" id="project-panel" role="tabpanel" aria-live="polite">
             <div class="stage-visual">
-              <canvas id="project-canvas" width="640" height="320" aria-hidden="true"></canvas>
-              <span class="stage-caption" id="stage-caption">Procedural lantern wave</span>
+              <img id="stage-img" class="stage-img" src="assets/unseal.png" alt="Screenshot of UNSEAL time-capsule web app" loading="lazy">
+              <div id="stage-arch" class="stage-arch" hidden aria-label="Yamazakibot system architecture">
+                <div class="arch-flow">
+                  <div class="arch-node">
+                    <span class="arch-kicker">Client</span>
+                    <strong>Discord Guild</strong>
+                    <span>Gateway WebSocket</span>
+                  </div>
+                  <span class="arch-arrow" aria-hidden="true">→</span>
+                  <div class="arch-node is-accent">
+                    <span class="arch-kicker">Bot</span>
+                    <strong>Yamazaki Bot</strong>
+                    <span>Node.js 22 · TypeScript</span>
+                  </div>
+                  <span class="arch-arrow" aria-hidden="true">→</span>
+                  <div class="arch-node">
+                    <span class="arch-kicker">API</span>
+                    <strong>Cloudflare Worker</strong>
+                    <span>Hono · X-Service-Key</span>
+                  </div>
+                  <span class="arch-arrow" aria-hidden="true">→</span>
+                  <div class="arch-node">
+                    <span class="arch-kicker">Data</span>
+                    <strong>Cloudflare D1</strong>
+                    <span>SQLite · db.batch</span>
+                  </div>
+                </div>
+                <ul class="arch-features">
+                  <li>Member profiles &amp; ranks</li>
+                  <li>Honor Point tracking</li>
+                  <li>Event check-ins</li>
+                  <li>Automated role sync</li>
+                </ul>
+              </div>
+              <span class="stage-caption" id="stage-caption">remix-unseal.embarko.app</span>
             </div>
             <div class="stage-body">
               <div class="stage-meta">

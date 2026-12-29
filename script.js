@@ -11,7 +11,9 @@ import * as THREE from 'three';
       title: 'UNSEAL',
       kind: 'Time-capsule web app',
       status: 'Live web app',
-      caption: 'Procedural lantern wave',
+      caption: 'remix-unseal.embarko.app',
+      image: 'assets/unseal.png',
+      imageAlt: 'Screenshot of UNSEAL time-capsule web app showing the floating lantern lake hero',
       desc: 'A quiet time-capsule letter and memory-jar app. Write letters locked to a future date, attach resized client-side photos, drop everyday notes into a stirrable jar, and export your archive locally.',
       tags: ['Canvas 2D', 'Seasonal Themes', 'Local Storage', 'Time Lock'],
       links: [{ label: 'Open live app', href: 'https://remix-unseal.embarko.app/', primary: true }],
@@ -20,31 +22,36 @@ import * as THREE from 'three';
     frostspire: {
       title: 'Frostspire Network',
       kind: 'Minecraft portal',
-      status: 'Source on GitHub',
-      caption: 'Rotating isometric voxel',
-      desc: 'A community portal for a cross-platform Minecraft survival network (Java & Bedrock) with server status checks and clear connection instructions for players joining from any device.',
+      status: 'Live site · Private repo',
+      caption: 'frostspire-website.vercel.app',
+      image: 'assets/frostspire.png',
+      imageAlt: 'Screenshot of Frostspire Network Minecraft survival website with Java and Bedrock IP copy buttons',
+      desc: 'A community portal for a cross-platform Minecraft survival network (Java & Bedrock) with copyable server addresses (frostspire.ender-zone.com), rules, join steps, and status checks.',
       tags: ['HTML5', 'CSS3', 'JavaScript', 'Java & Bedrock'],
-      links: [{ label: 'View source', href: 'https://github.com/demon11king/frostspire-website', primary: true }],
+      links: [{ label: 'Open live site', href: 'https://frostspire-website.vercel.app/', primary: true }],
       orbit: { radius: 1.72, incl: -0.44, speed: -0.15, phase: 2.2 }
     },
-    dinchariya: {
-      title: 'Dinchariya',
-      kind: 'Habit & routine app',
-      status: 'Source on GitHub',
-      caption: 'Radial rhythm clock',
-      desc: 'A daily routine and habit tracker built to structure student and developer days—keeping schedules legible and consistency easy to track without bloat.',
-      tags: ['JavaScript', 'Web App', 'Productivity'],
-      links: [{ label: 'View source', href: 'https://github.com/demon11king/Dinchariya', primary: true }],
+    quiz: {
+      title: 'The Abhay Quiz',
+      kind: 'Interactive trivia app',
+      status: 'Live site · Private repo',
+      caption: 'dinchariya-routine.vercel.app',
+      image: 'assets/abhay-quiz.png',
+      imageAlt: 'Screenshot of The Abhay Quiz web app asking How Much Do You Know Abhay?',
+      desc: 'A 15-question free-text trivia app ("no multiple choice, no lucky guesses") where answers are scored by closeness and saved to a local hall of fame on your device.',
+      tags: ['JavaScript', 'Web App', 'Local Leaderboard'],
+      links: [{ label: 'Open live app', href: 'https://dinchariya-routine.vercel.app/', primary: true }],
       orbit: { radius: 1.44, incl: 0.68, speed: 0.24, phase: 4.0 }
     },
     yamazakibot: {
       title: 'Yamazakibot',
-      kind: 'Discord automation',
-      status: 'Source on GitHub',
-      caption: 'Signal relay pulse',
-      desc: 'A Discord clan management and utility bot that coordinates members, sends notifications, streamlines moderation, and runs custom interactive commands.',
-      tags: ['Node.js', 'Discord API', 'Automation'],
-      links: [{ label: 'View source', href: 'https://github.com/demon11king/Yamazakibot', primary: true }],
+      kind: 'Discord bot & API',
+      status: 'Private repo',
+      caption: 'Discord → Hono Worker → D1',
+      image: null,
+      desc: 'Official Discord bot for the Yamazaki Clan ecosystem. Uses a decoupled architecture (Node.js 22 / TypeScript bot → Hono Cloudflare Worker API with X-Service-Key → Cloudflare D1 SQLite) for member profiles, ranks, Honor Points, event check-ins, and automated role sync.',
+      tags: ['TypeScript', 'Node.js 22', 'Cloudflare Workers', 'Hono', 'D1 SQLite'],
+      links: [],
       orbit: { radius: 1.88, incl: -0.18, speed: 0.13, phase: 5.3 }
     }
   };
@@ -261,6 +268,8 @@ import * as THREE from 'three';
   const stageTags = document.getElementById('stage-tags');
   const stageLinks = document.getElementById('stage-links');
   const stageCaption = document.getElementById('stage-caption');
+  const stageImg = document.getElementById('stage-img');
+  const stageArch = document.getElementById('stage-arch');
 
   let activeProjectKey = 'unseal';
 
@@ -283,6 +292,16 @@ import * as THREE from 'three';
         if (stageDesc) stageDesc.textContent = data.desc;
         if (stageCaption) stageCaption.textContent = data.caption;
 
+        if (data.image && stageImg && stageArch) {
+          stageImg.src = data.image;
+          stageImg.alt = data.imageAlt || data.title;
+          stageImg.hidden = false;
+          stageArch.hidden = true;
+        } else if (stageImg && stageArch) {
+          stageImg.hidden = true;
+          stageArch.hidden = false;
+        }
+
         if (stageTags) {
           stageTags.innerHTML = '';
           data.tags.forEach((t) => {
@@ -294,15 +313,22 @@ import * as THREE from 'three';
 
         if (stageLinks) {
           stageLinks.innerHTML = '';
-          data.links.forEach((lnk) => {
-            const a = document.createElement('a');
-            a.href = lnk.href;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.className = lnk.primary ? 'btn btn-gold' : 'btn btn-ghost';
-            a.textContent = lnk.label;
-            stageLinks.appendChild(a);
-          });
+          if (data.links.length > 0) {
+            data.links.forEach((lnk) => {
+              const a = document.createElement('a');
+              a.href = lnk.href;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = lnk.primary ? 'btn btn-gold' : 'btn btn-ghost';
+              a.textContent = lnk.label;
+              stageLinks.appendChild(a);
+            });
+          } else {
+            const span = document.createElement('span');
+            span.className = 'stage-status';
+            span.textContent = 'Source repository is private.';
+            stageLinks.appendChild(span);
+          }
         }
 
         stagePanel.classList.remove('is-switching');
@@ -323,182 +349,7 @@ import * as THREE from 'three';
     });
   });
 
-  // ── Procedural Project Canvas Visualizer ──────────────────
-  const pCanvas = document.getElementById('project-canvas');
-  const pCtx = pCanvas ? pCanvas.getContext('2d') : null;
-  let pTime = 0;
-
-  function resizeProjectCanvas() {
-    if (!pCanvas) return;
-    const rect = pCanvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round(rect.width * dpr));
-    const h = Math.max(1, Math.round(rect.height * dpr));
-    if (pCanvas.width !== w || pCanvas.height !== h) {
-      pCanvas.width = w;
-      pCanvas.height = h;
-    }
-  }
-
-  function drawProjectVisual(t) {
-    if (!pCtx || !pCanvas) return;
-    resizeProjectCanvas();
-    const w = pCanvas.width;
-    const h = pCanvas.height;
-    const ctx = pCtx;
-
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#05080f';
-    ctx.fillRect(0, 0, w, h);
-
-    if (activeProjectKey === 'unseal') {
-      const horizon = h * 0.52;
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#070b14');
-      grad.addColorStop(0.52, '#0d1524');
-      grad.addColorStop(1, '#04060b');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      const mx = w * 0.72;
-      const my = h * 0.25;
-      const mg = ctx.createRadialGradient(mx, my, 2, mx, my, h * 0.3);
-      mg.addColorStop(0, 'rgba(232,196,104,0.36)');
-      mg.addColorStop(1, 'rgba(232,196,104,0)');
-      ctx.fillStyle = mg;
-      ctx.beginPath();
-      ctx.arc(mx, my, h * 0.3, 0, Math.PI * 2);
-      ctx.fill();
-
-      for (let i = 0; i < 12; i++) {
-        const y = horizon + (i / 12) * (h - horizon);
-        const alpha = 0.08 + (1 - i / 12) * 0.22;
-        ctx.strokeStyle = i % 3 === 0 ? `rgba(232,196,104,${alpha})` : `rgba(90,169,230,${alpha * 0.8})`;
-        ctx.lineWidth = Math.max(1, h * 0.003);
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += w / 64) {
-          const wy = y + Math.sin(x * 0.014 + t * (1.2 + i * 0.08) + i) * (h * 0.012);
-          if (x === 0) ctx.moveTo(x, wy);
-          else ctx.lineTo(x, wy);
-        }
-        ctx.stroke();
-      }
-
-      for (let i = 0; i < 6; i++) {
-        const lx = ((i * 0.19 + 0.08 + Math.sin(t * 0.22 + i) * 0.03) % 1) * w;
-        const ly = horizon - h * 0.06 - ((i * 0.17 + t * 0.04) % 0.36) * h;
-        const r = Math.max(3, h * 0.014);
-        ctx.fillStyle = '#e8c468';
-        ctx.shadowColor = '#e8c468';
-        ctx.shadowBlur = 16;
-        ctx.beginPath();
-        ctx.arc(lx, ly, r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-    } else if (activeProjectKey === 'frostspire') {
-      const cx = w * 0.5;
-      const cy = h * 0.48;
-      const scale = Math.min(w, h) * 0.22;
-      const ay = t * 0.6;
-      const ax = 0.52 + Math.sin(t * 0.35) * 0.18;
-
-      const verts = [];
-      for (let x = -1; x <= 1; x += 2) {
-        for (let y = -1; y <= 1; y += 2) {
-          for (let z = -1; z <= 1; z += 2) verts.push([x, y, z]);
-        }
-      }
-      const edges = [
-        [0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3],
-        [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]
-      ];
-      const project = (v) => {
-        const cy1 = Math.cos(ay), sy1 = Math.sin(ay);
-        const cx1 = Math.cos(ax), sx1 = Math.sin(ax);
-        const x1 = v[0] * cy1 - v[2] * sy1;
-        const z1 = v[0] * sy1 + v[2] * cy1;
-        const y2 = v[1] * cx1 - z1 * sx1;
-        const z2 = v[1] * sx1 + z1 * cx1;
-        const d = 4.2 / (4.2 + z2);
-        return [cx + x1 * scale * d, cy + y2 * scale * d];
-      };
-      const pVerts = verts.map(project);
-      edges.forEach(([i, j]) => {
-        ctx.strokeStyle = 'rgba(90,169,230,0.9)';
-        ctx.lineWidth = Math.max(1.5, h * 0.006);
-        ctx.beginPath();
-        ctx.moveTo(pVerts[i][0], pVerts[i][1]);
-        ctx.lineTo(pVerts[j][0], pVerts[j][1]);
-        ctx.stroke();
-      });
-      pVerts.forEach((p) => {
-        ctx.fillStyle = '#e8c468';
-        ctx.beginPath();
-        ctx.arc(p[0], p[1], Math.max(2.5, h * 0.01), 0, Math.PI * 2);
-        ctx.fill();
-      });
-    } else if (activeProjectKey === 'dinchariya') {
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const baseR = Math.min(w, h) * 0.16;
-      for (let r = 0; r < 4; r++) {
-        const radius = baseR + r * (Math.min(w, h) * 0.068);
-        ctx.strokeStyle = 'rgba(232,236,242,0.1)';
-        ctx.lineWidth = Math.max(1, h * 0.004);
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.stroke();
-
-        const start = -Math.PI / 2 + t * (0.28 - r * 0.05) + r * 0.9;
-        const span = Math.PI * (0.65 + (r % 2) * 0.55);
-        ctx.strokeStyle = r % 2 === 0 ? '#e8c468' : '#5aa9e6';
-        ctx.lineWidth = Math.max(2.5, h * 0.012);
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, start, start + span);
-        ctx.stroke();
-      }
-      for (let i = 0; i < 24; i++) {
-        const ang = (i / 24) * Math.PI * 2;
-        const r1 = baseR + 4 * (Math.min(w, h) * 0.068) + 8;
-        const r2 = r1 + (i % 6 === 0 ? 12 : 5);
-        ctx.strokeStyle = i % 6 === 0 ? 'rgba(232,196,104,0.65)' : 'rgba(232,236,242,0.22)';
-        ctx.lineWidth = Math.max(1, h * 0.004);
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
-        ctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2);
-        ctx.stroke();
-      }
-    } else {
-      const cy = h * 0.5;
-      for (let l = 0; l < 3; l++) {
-        ctx.strokeStyle = l === 1 ? '#e8c468' : 'rgba(90,169,230,0.45)';
-        ctx.lineWidth = Math.max(1.5, h * (l === 1 ? 0.007 : 0.004));
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += w / 120) {
-          const norm = x / w;
-          const env = Math.sin(norm * Math.PI);
-          const wave =
-            Math.sin(norm * 26 - t * (3.2 + l * 0.4) + l) *
-            Math.cos(norm * 6 + t * 0.8) *
-            env *
-            h *
-            (0.22 - l * 0.04);
-          if (x === 0) ctx.moveTo(x, cy + wave);
-          else ctx.lineTo(x, cy + wave);
-        }
-        ctx.stroke();
-      }
-      for (let n = 0; n < 5; n++) {
-        const nx = w * (0.14 + n * 0.18);
-        const ny = cy + Math.sin(t * 2 + n * 1.3) * h * 0.12;
-        ctx.fillStyle = n % 2 === 0 ? '#e8c468' : '#5aa9e6';
-        ctx.beginPath();
-        ctx.arc(nx, ny, Math.max(3, h * 0.015), 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-  }
+  // Project previews now use real screenshots & architecture diagram (no abstract canvas doodles).
 
   // ── THREE.JS WEBGL GLOBE + GLSL SHADERS ───────────────────
   const orreryCanvas = document.getElementById('orrery');
@@ -1055,9 +906,6 @@ import * as THREE from 'three';
         }
 
         renderer.render(scene, camera);
-
-        if (!motionPaused) pTime += dt;
-        drawProjectVisual(pTime);
       }
 
       requestAnimationFrame(animate);
@@ -1126,7 +974,7 @@ import * as THREE from 'three';
         appendLog('Abhay Singh Negi (@demon11king) — BCA student building web apps, Discord bots, and Minecraft networks from scratch.');
         break;
       case 'projects':
-        appendLog('• UNSEAL — time-capsule web app (remix-unseal.embarko.app)\n• Frostspire Network — Java/Bedrock Minecraft portal\n• Dinchariya — daily habit & routine tracker\n• Yamazakibot — Discord clan automation bot');
+        appendLog('• UNSEAL — time-capsule web app (remix-unseal.embarko.app)\n• Frostspire Network — Minecraft portal (frostspire-website.vercel.app)\n• The Abhay Quiz — 15-question trivia app (dinchariya-routine.vercel.app)\n• Yamazakibot — Discord bot (Node.js 22 → Hono Worker → D1)');
         break;
       case 'unseal':
         selectProject('unseal', true);
